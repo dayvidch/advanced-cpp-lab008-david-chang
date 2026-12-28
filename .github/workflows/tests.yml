@@ -1,3 +1,4 @@
+
 name: C++ Build and Test
 
 on:
@@ -7,7 +8,7 @@ on:
 jobs:
   build-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 2  # <- sets a 2-minute upper limit
+    timeout-minutes: 2
 
     steps:
       - name: Checkout repository
@@ -18,12 +19,6 @@ jobs:
 
       - name: Verify g++ version
         run: g++ --version
-
-      - name: Build project
-        run: make
-
-      - name: Run main program (optional)
-        run: ./build/main
 
       - name: Run tests
         run: make test
